@@ -1,8 +1,23 @@
 <group name="local,syslog,">
+  <!--
+    Earlier version, kept for reference. if_sid takes a Wazuh rule ID,
+    not a Windows event ID, so it did not select event 4728.
   <rule id="100001" level="10">
     <if_sid>4728</if_sid>
     <description>Active Directory: Member added to privileged global group</description>
     <mitre>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+  -->
+
+  <rule id="100001" level="10">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID" type="pcre2">^(4728|4756)$</field>
+    <field name="win.eventdata.targetUserName" type="pcre2">^(Domain Admins|Enterprise Admins|Schema Admins)$</field>
+    <description>Active Directory: member added to privileged group $(win.eventdata.targetUserName)</description>
+    <mitre>
+      <id>T1098</id>
       <id>T1078</id>
     </mitre>
   </rule>
