@@ -61,3 +61,10 @@ Cybersecurity · SOC Operations · Detection Engineering
 **What I found:** my first version used `if_sid` with a Windows event ID, which Wazuh reads as a parent rule number. The rule now matches on the event ID and group name fields. The earlier version is kept in the file as a comment.
 
 **What I'd fix next:** test the corrected rule with `wazuh-logtest` and a lab event, then add the alert as evidence. It has not been tested yet.
+
+## Tested evidence elsewhere
+
+The corrected rule above is not yet tested. My tested Wazuh detections use different rules and are in the main portfolio:
+
+- [LSASS memory access: Sysmon and Wazuh case study](https://github.com/hnmasiya/cybersecurity-portfolio/blob/main/SOC/Flagship-Investigation/LSASS-Sysmon-Wazuh-Case-Study.md)
+- [Attack simulation and detection lab with captured alerts](https://github.com/hnmasiya/cybersecurity-portfolio/tree/main/Offensive-Security/Attack-Simulation-Detection-Lab)
