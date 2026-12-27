@@ -53,3 +53,11 @@ This repository documents a hands-on security lab and should not be interpreted 
 Cybersecurity · SOC Operations · Detection Engineering
 
 [Main cybersecurity portfolio](https://github.com/hnmasiya/cybersecurity-portfolio) · [GitHub profile](https://github.com/hnmasiya)
+
+## Lab write-up
+
+**What I tested:** a custom Wazuh rule for members added to Domain Admins, Enterprise Admins or Schema Admins (Windows events 4728 and 4756).
+
+**What I found:** my first version used `if_sid` with a Windows event ID, which Wazuh reads as a parent rule number. The rule now matches on the event ID and group name fields. The earlier version is kept in the file as a comment.
+
+**What I'd fix next:** test the corrected rule with `wazuh-logtest` and a lab event, then add the alert as evidence. It has not been tested yet.
